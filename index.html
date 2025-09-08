@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shikha Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box; /* prevent border overlap issues */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 95%;          /* leave margin */
+      height: 95vh;        /* fit screen without touching */
+      max-width: 500px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 20px;
+      position: relative;
+    }
+
+    .calculator h2 {
+      grid-column: span 2;
+      text-align: center;
+      margin: 0 0 15px 0;
+      font-size: 22px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      box-shadow: inset 2px 2px 6px #ccc, inset -2px -2px 6px #fff;
+      font-size: 16px;
+      text-align: right;
+      background: #f9f9f9;
+    }
+
+    input:disabled {
+      background: #eaeaea;
+      color: #333;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #4CAF50, #45a049);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 4px 4px 10px #bbb, -4px -4px 10px #fff;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .reset-btn {
+      grid-column: 1;
+      grid-row: 2;
+      background: linear-gradient(145deg, #ff4d4d, #e60000);
+    }
+
+    .unit-price {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .goj {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    .gira {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    .total {
+      grid-column: span 2;
+      grid-row: 4;
+    }
+
+    .answer-btn {
+      grid-column: 2;
+      grid-row: 5;
+      justify-self: end;
+    }
+
+    /* Mobile: stack vertically */
+    @media (max-width: 400px) {
+      .calculator {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .reset-btn, .unit-price, .goj, .gira, .total, .answer-btn {
+        grid-column: span 1;
+      }
+      .answer-btn {
+        justify-self: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Shikha</h2>
+
+    <button class="reset-btn" onclick="resetCalc()">Reset</button>
+
+    <div class="unit-price">
+      <label>Unit Price</label>
+      <input type="number" id="unitPrice" placeholder="0">
+    </div>
+
+    <div class="goj">
+      <label>Goj</label>
+      <input type="number" id="goj" placeholder="0">
+    </div>
+
+    <div class="gira">
+      <label>Gira</label>
+      <input type="number" id="gira" placeholder="0">
+    </div>
+
+    <div class="total">
+      <label>Total Taka</label>
+      <input type="text" id="totalTaka" placeholder="0" disabled>
+    </div>
+
+    <button class="answer-btn" onclick="calculate()">Answer</button>
+  </div>
+
+  <script>
+    function calculate() {
+      let unitPrice = parseFloat(document.getElementById("unitPrice").value) || 0;
+      let goj = parseFloat(document.getElementById("goj").value) || 0;
+      let gira = parseFloat(document.getElementById("gira").value) || 0;
+
+      let result = (goj * unitPrice) + ((unitPrice / 16) * gira);
+      document.getElementById("totalTaka").value = result.toFixed(2);
+    }
+
+    function resetCalc() {
+      document.getElementById("unitPrice").value = "";
+      document.getElementById("goj").value = "";
+      document.getElementById("gira").value = "";
+      document.getElementById("totalTaka").value = "";
+    }
+  </script>
+</body>
+</html>
